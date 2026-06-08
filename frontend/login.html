@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Fuel Stock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white p-6 rounded shadow w-80">
+
+    <h1 class="text-xl font-bold mb-4 text-center">
+      Admin Login
+    </h1>
+
+    <div id="errorBox"
+         class="hidden mb-3 p-2 bg-red-100 text-red-700 rounded">
+    </div>
+
+    <form id="loginForm" class="space-y-3">
+
+      <input
+        id="username"
+        type="text"
+        placeholder="Username"
+        class="w-full border p-2 rounded"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        class="w-full border p-2 rounded"
+        required
+      >
+
+      <button
+        type="submit"
+        class="w-full bg-black text-white p-2 rounded"
+      >
+        Se connecter
+      </button>
+
+    </form>
+
+  </div>
+
+  <script type="module">
+
+    import { apiPost } from "./js/api.js";
+
+    const form = document.getElementById("loginForm");
+    const errorBox = document.getElementById("errorBox");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      try {
+
+        await apiPost("/auth/login", {
+          username,
+          password
+        });
+
+        // redirection vers l'application
+        window.location.href = "./index.html";
+
+      } catch (err) {
+
+        showError(err.message);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

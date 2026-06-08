@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouvements - Fuel Stock</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Bouton Logout en haut à droite -->
+    <div class="absolute top-4 right-4">
+        <button id="logoutBtn" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-800">
+            Logout
+        </button>
+    </div>
+    <div class="max-w-4xl mx-auto p-6 space-y-6">
+        <nav class="space-x-3 mb-4">
+            <a class="underline" href="./index.html">Stock</a>
+            <a class="underline" href="./products.html">Produits</a>
+            <a class="underline" href="./movements.html">Mouvements</a>
+        </nav>
+
+        <header class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold">Mouvements</h1>
+        </header>
+
+        <section class="bg-white rounded-lg shadow p-4">
+            <h2 class="text-xl font-semibold mb-3">Ajouter un mouvement</h2>
+
+            <div id="errorBox" class="hidden mb-3 p-3 rounded bg-red-100 text-red-800"></div>
+            <div id="successBox" class="hidden mb-3 p-3 rounded bg-green-100 text-green-800"></div>
+
+            <form id="movementForm" class="grid grid-cols-5 gap-3">
+                <select id="productSelect" class="border rounded px-2 py-2"></select>
+
+                <select id="typeSelect" class="border rounded px-2 py-2">
+                    <option value="IN">IN (Entrée)</option>
+                    <option value="OUT">OUT (Sortie)</option>
+                </select>
+
+                <input id="quantityInput" type="number" step="0.001" class="border rounded px-2 py-2"
+                    placeholder="Quantité (L)" />
+
+                <input id="dateInput" type="datetime-local" class="border rounded px-2 py-2" />
+
+                <input id="noteInput" class="border rounded px-2 py-2" placeholder="Note (optionnel)" />
+
+                <button class="col-span-5 bg-black text-white rounded py-2">
+                    Enregistrer
+                </button>
+            </form>
+        </section>
+
+        <section class="bg-white rounded-lg shadow p-4">
+            <h2 class="text-xl font-semibold mb-3">Historique</h2>
+            <table class="w-full border">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="p-2 border">Date</th>
+                        <th class="p-2 border">Produit</th>
+                        <th class="p-2 border">Type</th>
+                        <th class="p-2 border text-right">Quantité</th>
+                        <th class="p-2 border">Note</th>
+                    </tr>
+                </thead>
+                <tbody id="movementsTbody"></tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <script type="module">
+        import { requireLogin } from "./js/guard.js";
+        await requireLogin();
+    </script>
+
+    <script type="module" src="./js/movements.js"></script>
+
+    <script type="module">
+        import { apiPost } from "./js/api.js";
+
+        document.getElementById("logoutBtn")
+            .addEventListener("click", async () => {
+                await apiPost("/auth/logout", {});
+                window.location.href = "./login.html";
+            });
+    </script>
+</body>
+
+</html>
